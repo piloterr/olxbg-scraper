@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="OLX.bg Scraper API by Piloterr – scrape OLX.bg data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=olxbg-scraper"><img src="images/banner.png" alt="OLX.bg Scraper API by Piloterr – scrape OLX.bg data as JSON" width="100%"></a>
 </p>
 
 # OLX.bg Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=olxbg-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr OLX.bg Scraper API** lets you extract public data from OLX.bg as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **OLX.bg Ad API** — Read one OLX.bg real estate ad, including its price, description, photos, and seller.
-- **OLX.bg Search API** — List OLX.bg real estate ads for a keyword or a listing URL, with price and location.
+- **OLX.bg Ad API** — Read one OLX.bg real estate ad as JSON: price, location, area, description, photos, characteristics and seller type.
+- **OLX.bg Search API** — OLX.bg search API: ads in Bulgaria for a keyword or listing URL, with price, location, date, property type, area and photo.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [OLX.bg Ad API](#olxbg-ad-api) | `/v2/olxbg/ad` | 100 | Read one OLX.bg real estate ad, including its price, description, photos, and seller. |
-| [OLX.bg Search API](#olxbg-search-api) | `/v2/olxbg/search` | 100 | List OLX.bg real estate ads for a keyword or a listing URL, with price and location. |
+| [OLX.bg Ad API](#olxbg-ad-api) | `/v2/olxbg/ad` | 100 | Read one OLX.bg real estate ad as JSON |
+| [OLX.bg Search API](#olxbg-search-api) | `/v2/olxbg/search` | 100 | OLX.bg search API |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=olxbg-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## OLX.bg Ad API
 
-Read one OLX.bg real estate ad, including its price, description, photos, and seller.
+Read one OLX.bg real estate ad as JSON: price, location, area, description, photos, characteristics and seller type.
 
 `GET | POST https://api.piloterr.com/v2/olxbg/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one OLX.bg real estate ad, including its price, description, photos, and se
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Ad URL. |
+| `query` | string | ✅ | URL of one OLX.bg ad, containing /d/ad/ and ending in the ad code and .html. A search URL is rejected. |
 
 ### Python example
 
@@ -148,7 +148,8 @@ Example response from the API reference, abridged — real values depend on the 
   "image": "https://frankfurt.apollo.olxcdn.com:443/v1/files/sgjvc9wiihb8-BG/image",
   "price": 360,
   "images": [
-    "https://frankfurt.apollo.olxcdn.com:443/v1/files/sgjvc9wiihb8-BG/image"
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/sgjvc9wiihb8-BG/image",
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/qgl6u2r5uch7-BG/image"
   ],
   "area_m2": 50,
   "currency": "EUR",
@@ -171,7 +172,7 @@ Example response from the API reference, abridged — real values depend on the 
   "description": "Референтен номер: 2165967\n\nРеволюшън Естейт представя двустаен апартамент в гр.Варна, Кайсиева градина!",
   "seller_name": "example",
   "seller_type": "business",
-  "refreshed_at": "2026-12-18",
+  "refreshed_at": "2026-12-20",
   "price_display": "360 €",
   "property_type": "2 - стаен"
 }
@@ -181,34 +182,34 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `city` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `area_m2` | integer |  |
-| `currency` | string |  |
-| `district` | string |  |
-| `latitude` | number |  |
-| `location` | string |  |
-| `longitude` | number |  |
-| `posted_at` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Numeric ad identifier. |
+| `url` | string | URL of the ad. |
+| `city` | string | City name. |
+| `name` | string | Ad title. |
+| `image` | string | URL of the first photo. |
+| `price` | integer | Price as a number, null when the ad gives none. |
+| `images` | string[] | URLs of all photos. |
+| `area_m2` | integer | Area in square metres, null when the ad has none. |
+| `currency` | string | Currency code of the price. |
+| `district` | string | District name, when given. |
+| `latitude` | number | Latitude of the ad map point, which can be approximate. |
+| `location` | string | Region, city and district. |
+| `longitude` | number | Longitude of the ad map point, which can be approximate. |
+| `posted_at` | string | Date the ad was created, YYYY-MM-DD. |
+| `attributes[]` | object[] | Characteristics of the ad, each with name and value. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `negotiable` | boolean |  |
-| `description` | string |  |
-| `seller_name` | string |  |
-| `seller_type` | string |  |
-| `refreshed_at` | string |  |
-| `price_display` | string |  |
-| `property_type` | string |  |
+| `negotiable` | boolean | Whether the price is marked as negotiable. |
+| `description` | string | Text written by the seller. |
+| `seller_name` | string | Contact or account name shown on the ad. It can be the name of a private person. |
+| `seller_type` | string | business or private. |
+| `refreshed_at` | string | Date of the last refresh, YYYY-MM-DD. |
+| `price_display` | string | Price as OLX.bg writes it. |
+| `property_type` | string | Apartment type, null when the ad has none. |
 
 ## OLX.bg Search API
 
-List OLX.bg real estate ads for a keyword or a listing URL, with price and location.
+OLX.bg search API: ads in Bulgaria for a keyword or listing URL, with price, location, date, property type, area and photo.
 
 `GET | POST https://api.piloterr.com/v2/olxbg/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -216,7 +217,7 @@ List OLX.bg real estate ads for a keyword or a listing URL, with price and locat
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an OLX.bg real estate URL. |
+| `query` | string | ✅ | A keyword, searched in real estate, or an OLX.bg listing URL. |
 
 ### Python example
 
@@ -310,12 +311,25 @@ Example response from the API reference, abridged — real values depend on the 
       "posted_at": "2026-11-26",
       "price_display": "180 €",
       "property_type": "мезонет"
+    },
+    {
+      "id": "149698977",
+      "url": "https://www.olx.bg/d/ad/ednostaen-apartament-pod-naem-lyatno-kino-trakiya-varna-CID368-IDa87xD.html",
+      "name": "Едностаен апартамент под наем – Лятно кино Тракия, Варна",
+      "image": "https://frankfurt.apollo.olxcdn.com:443/v1/files/r4rfg1ol7be32-BG/image",
+      "price": 250,
+      "area_m2": 30,
+      "currency": "EUR",
+      "location": "Област Варна, гр. Варна, Лятно кино Тракия",
+      "posted_at": "2026-11-05",
+      "price_display": "250 €",
+      "property_type": "1 - стаен"
     }
   ],
   "pagination": {
     "next": "https://www.olx.bg/nedvizhimi-imoti/q-varna/?page=2",
     "page": 1,
-    "per_page": 39,
+    "per_page": 40,
     "total_pages": 25,
     "total_results": 1000
   }
@@ -326,7 +340,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: id, name, url, price, price_display, currency, location, posted_at, image, property_type and area_m2. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -338,7 +352,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].posted_at` | string |  |
 | `results[].price_display` | string |  |
 | `results[].property_type` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -372,7 +386,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — OLX.bg plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — OLX.bg plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=olxbg-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -388,7 +402,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/olxbg/ad` **100**, `/v2/olxbg/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/olxbg/ad` **100**, `/v2/olxbg/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=olxbg-scraper) for plans.
 
 ### What data does the OLX.bg API return?
 
@@ -416,31 +430,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=olxbg-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=olxbg-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=olxbg-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=olxbg-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>OLX.bg is a trademark of its respective owner. This repository is not affiliated with or endorsed by OLX.bg. Examples are released under the MIT license.</sub>
